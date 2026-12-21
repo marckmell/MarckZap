@@ -9,15 +9,17 @@ import ChartPlaceholder from '@/components/Dashboard/ChartPlaceholder';
 import OCRUpload from '@/components/Dashboard/OCRUpload';
 import { supabase } from '@/lib/supabase';
 import { Lead, LEAD_STATUS_LABEL, LeadStatus } from '@/types/lead';
+import { isDemo, demoLeads } from '@/lib/demo';
 
 const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 
 export default function Dashboard() {
-  const [leads, setLeads] = useState<Lead[]>([]);
-  const [messageCount, setMessageCount] = useState(0);
-  const [loaded, setLoaded] = useState(false);
+  const [leads, setLeads] = useState<Lead[]>(isDemo ? demoLeads : []);
+  const [messageCount, setMessageCount] = useState(isDemo ? 128 : 0);
+  const [loaded, setLoaded] = useState(isDemo);
 
   useEffect(() => {
+    if (isDemo) return;
     (async () => {
       const [{ data: leadRows }, { count }] = await Promise.all([
         supabase

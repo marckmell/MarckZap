@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Sidebar from '@/components/Layout/Sidebar';
 import { supabase } from '@/lib/supabase';
 import { Lead } from '@/types/lead';
+import { isDemo, demoLeads, demoMessages, demoReply } from '@/lib/demo';
 
 interface ChatMessage {
   id: string;
@@ -21,6 +22,7 @@ export default function ChatDashboard() {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (isDemo) { setLeads(demoLeads); return; }
     supabase
       .from('leads')
       .select('id, company_id, name, email, phone, status, value, created_at')
@@ -29,6 +31,7 @@ export default function ChatDashboard() {
   }, []);
 
   const loadMessages = useCallback(async (leadId: string) => {
+    if (isDemo) { setMessages(demoMessages[leadId] ?? []); return; }
     const { data } = await supabase
       .from('messages')
       .select('id, role, content, created_at')
@@ -53,6 +56,17 @@ export default function ChatDashboard() {
 
     const history = [...messages, { id: 'tmp', role: 'user' as const, content: text, created_at: new Date().toISOString() }];
     setMessages(history);
+
+    if (isDemo) {
+      setTimeout(() => {
+        setMessages((prev) => [
+          ...prev,
+          { id: `demo-${Date.now()}`, role: 'assistant', content: demoReply, created_at: new Date().toISOString() },
+        ]);
+        setSending(false);
+      }, 800);
+      return;
+    }
 
     await supabase.from('messages').insert({
       company_id: selected.company_id,

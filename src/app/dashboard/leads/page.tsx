@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import KanbanColumn from '@/components/CRM/KanbanColumn';
 import Sidebar from '@/components/Layout/Sidebar';
+import { isDemo, demoLeads } from '@/lib/demo';
 
 interface Lead {
   id: string;
@@ -17,6 +18,7 @@ export default function PipelinePage() {
   const [leads, setLeads] = useState<Lead[]>([]);
 
   const fetchLeads = async () => {
+    if (isDemo) { setLeads(demoLeads as Lead[]); return; }
     const { data, error } = await supabase.from('leads').select('id, name, status, value, expected_close_date');
     if (data) setLeads(data);
   };
@@ -29,6 +31,10 @@ export default function PipelinePage() {
   }, []);
 
   const updateLeadStatus = async (leadId: string, newStatus: string) => {
+    if (isDemo) {
+      setLeads((prev) => prev.map((l) => (l.id === leadId ? { ...l, status: newStatus } : l)));
+      return;
+    }
     await supabase.from('leads').update({ status: newStatus }).eq('id', leadId);
     fetchLeads();
   };

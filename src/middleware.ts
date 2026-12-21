@@ -3,6 +3,11 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 
 export async function middleware(request: NextRequest) {
+  // Modo demonstração: painel aberto com dados de exemplo, sem login
+  if (process.env.NEXT_PUBLIC_DEMO_MODE === '1') {
+    return NextResponse.next();
+  }
+
   let response = NextResponse.next({
     request: {
       headers: request.headers,

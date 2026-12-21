@@ -25,6 +25,11 @@ export default function LoginPage() {
         <input type="email" placeholder="Email" className="w-full p-2 bg-gray-700 rounded text-white" onChange={(e) => setEmail(e.target.value)} />
         <input type="password" placeholder="Senha" className="w-full p-2 bg-gray-700 rounded text-white" onChange={(e) => setPassword(e.target.value)} />
         <button type="submit" className="w-full py-2 bg-green-600 rounded text-white">Entrar</button>
+        {process.env.NEXT_PUBLIC_DEMO_MODE === '1' && (
+          <Link href="/dashboard" className="block w-full py-2 bg-zinc-700 hover:bg-zinc-600 rounded text-white text-center">
+            Entrar em modo demonstração
+          </Link>
+        )}
         <p className="text-sm text-gray-400 text-center">
           Ainda não tem conta?{' '}
           <Link href="/cadastro" className="text-green-400 hover:underline">Criar conta</Link>
