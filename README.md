@@ -1,5 +1,11 @@
 # MarckZap
 
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue.svg)](https://www.typescriptlang.org)
+
+**▶ [Testar o painel agora (modo demonstração, sem cadastro)](https://marck-zap.vercel.app/login)**
+
 Plataforma open source de automação de atendimento no WhatsApp para pequenos
 negócios brasileiros: CRM de leads, chat com IA e leitura de comprovantes de
 pagamento por OCR, em um único painel.
@@ -18,7 +24,7 @@ pagamento por OCR, em um único painel.
   (novo, contato, convertido, perdido), multi-empresa.
 - **OCR de comprovantes** — upload de imagem/PDF e extração de texto com
   Tesseract.js e pdf-parse (`src/app/api/ocr`).
-- **Dashboard** — métricas, gráficos de conversão e origem de leads.
+- **Dashboard** — métricas reais de leads, conversões, mensagens e receita, com gráficos por mês e por status.
 - **Autenticação e banco** — Supabase Auth + Postgres com Row Level Security
   (schema em `supabase/`).
 
@@ -88,3 +94,13 @@ bem-vindas: abra uma issue ou um pull request.
 ## Licença
 
 [MIT](LICENSE)
+
+## Contribuindo
+
+Issues e pull requests são bem-vindos. Para rodar localmente, siga "Como rodar"
+acima; para só ver a interface, use o modo demonstração
+(`NEXT_PUBLIC_DEMO_MODE=1 npm run dev`), que libera o painel com dados de
+exemplo, sem banco e sem login.
+
+Se o MarckZap te ajudar, deixe uma ⭐ no repositório — ajuda o projeto a
+chegar a mais pequenos negócios.
