@@ -47,6 +47,26 @@ Execute os SQLs de `supabase/` no SQL Editor do seu projeto Supabase, nesta
 ordem: `schema.sql`, `schema_update.sql`, `update_leads_schema.sql` e
 `rls_policies.sql`.
 
+### Primeiro acesso
+
+Ainda não há tela de cadastro: o primeiro usuário é criado no painel do
+Supabase.
+
+1. Em **Authentication → Users**, crie o usuário (e-mail e senha).
+2. No **SQL Editor**, crie a empresa e vincule o usuário a ela:
+
+```sql
+insert into companies (name) values ('Minha Empresa') returning id;
+insert into profiles (id, company_id, role)
+values ('<id-do-usuario>', '<id-da-empresa>', 'admin');
+```
+
+3. Entre em `/login` com esse e-mail e senha.
+
+Para o WhatsApp, você precisa de uma instância da
+[Evolution API](https://github.com/EvolutionAPI/evolution-api) rodando
+(self-hosted) e apontar `EVOLUTION_API_URL`/`EVOLUTION_API_KEY` para ela.
+
 ### Variáveis de ambiente
 
 Veja `.env.example`. As chaves de Evolution API e OpenRouter são usadas só no

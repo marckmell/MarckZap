@@ -38,10 +38,11 @@ export default function PipelinePage() {
       <Sidebar />
       <div className="flex-grow p-8">
         <h1 className="text-2xl font-bold text-white mb-8">Pipeline de Vendas</h1>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <KanbanColumn title="Lead Quente" status="lead-quente" leads={leads} onStatusChange={updateLeadStatus} />
-          <KanbanColumn title="Aguardando Pagamento" status="aguardando-pagamento" leads={leads} onStatusChange={updateLeadStatus} />
-          <KanbanColumn title="Concluído" status="concluido" leads={leads} onStatusChange={updateLeadStatus} />
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <KanbanColumn title="Novos" status="novo" leads={leads} onStatusChange={updateLeadStatus} />
+          <KanbanColumn title="Em contato" status="contato" leads={leads} onStatusChange={updateLeadStatus} />
+          <KanbanColumn title="Convertidos" status="convertido" leads={leads} onStatusChange={updateLeadStatus} />
+          <KanbanColumn title="Perdidos" status="perdido" leads={leads} onStatusChange={updateLeadStatus} />
         </div>
       </div>
     </div>
