@@ -1,11 +1,72 @@
-// src/components/Dashboard/ChartPlaceholder.tsx
-import React from 'react';
+'use client';
 
-const ChartPlaceholder: React.FC<{title: string}> = ({ title }) => (
-  <div className="bg-gray-800 rounded-xl p-6 border border-gray-700 h-72 flex flex-col items-center justify-center shadow-lg">
-    <h3 className="text-xl font-semibold text-white mb-4">{title}</h3>
-    <div className="w-full h-full bg-gray-700 rounded-lg flex items-center justify-center text-gray-500">Gráfico Fictício</div>
-  </div>
-);
+import React from "react";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+} from "recharts";
 
-export default ChartPlaceholder;
+type ChartData = {
+  name: string | number;
+  value: number;
+};
+
+type Props = {
+  data: ChartData[];
+  title?: string;
+};
+
+export default function ChartPlaceholder({ data, title }: Props) {
+  return (
+    <div className="w-full h-[300px]">
+      {title && (
+        <h3 className="mb-2.5 text-base font-medium text-zinc-200">
+          {title}
+        </h3>
+      )}
+
+      <div className="w-full h-full bg-zinc-900/30 border border-zinc-800/50 rounded-2xl p-4 backdrop-blur-sm">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={data}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
+            <XAxis 
+              dataKey="name" 
+              stroke="#52525b" 
+              fontSize={12} 
+              tickLine={false} 
+              axisLine={false} 
+            />
+            <YAxis 
+              stroke="#52525b" 
+              fontSize={12} 
+              tickLine={false} 
+              axisLine={false} 
+            />
+            <Tooltip 
+              contentStyle={{ 
+                backgroundColor: '#18181b', 
+                borderColor: '#27272a', 
+                borderRadius: '12px',
+                color: '#fff'
+              }}
+              itemStyle={{ color: '#fff' }}
+            />
+            <Line
+              type="monotone"
+              dataKey="value"
+              stroke="#6366f1"
+              strokeWidth={3}
+              dot={{ r: 4, fill: '#6366f1', strokeWidth: 2, stroke: '#18181b' }}
+              activeDot={{ r: 6, strokeWidth: 0 }}
+            />
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
+    </div>
+  );
+}

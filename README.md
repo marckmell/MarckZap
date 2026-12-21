@@ -1,37 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MarckZap
 
-## Getting Started
+Plataforma open source de automação de atendimento no WhatsApp para pequenos
+negócios brasileiros: CRM de leads, chat com IA e leitura de comprovantes de
+pagamento por OCR, em um único painel.
 
-First, run the development server:
+> Open-source WhatsApp customer-service automation platform for Brazilian
+> small businesses: lead CRM, AI chat and OCR payment-receipt reading in a
+> single dashboard.
+
+## O que ele faz
+
+- **Atendimento no WhatsApp** — instâncias via Evolution API, com webhook de
+  mensagens recebidas (`src/app/api/whatsapp/webhook`).
+- **Chat com IA** — respostas geradas por modelos de linguagem via OpenRouter
+  (`src/services/openrouter.ts`, rota `src/app/api/chat`).
+- **CRM de leads** — pipeline e tabela de leads com status
+  (novo, contato, convertido, perdido), multi-empresa.
+- **OCR de comprovantes** — upload de imagem/PDF e extração de texto com
+  Tesseract.js e pdf-parse (`src/app/api/ocr`).
+- **Dashboard** — métricas, gráficos de conversão e origem de leads.
+- **Autenticação e banco** — Supabase Auth + Postgres com Row Level Security
+  (schema em `supabase/`).
+
+## Stack
+
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Supabase ·
+Evolution API · OpenRouter · Tesseract.js
+
+## Como rodar
+
+Pré-requisitos: Node.js 20+ e um projeto no [Supabase](https://supabase.com).
 
 ```bash
+git clone https://github.com/marckmell/MarckZap.git
+cd MarckZap
+npm install
+cp .env.example .env.local   # preencha as variáveis
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Banco de dados
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Execute os SQLs de `supabase/` no SQL Editor do seu projeto Supabase, nesta
+ordem: `schema.sql`, `schema_update.sql`, `update_leads_schema.sql` e
+`rls_policies.sql`.
 
-## Learn More
+### Variáveis de ambiente
 
-To learn more about Next.js, take a look at the following resources:
+Veja `.env.example`. As chaves de Evolution API e OpenRouter são usadas só no
+servidor; nunca exponha essas chaves no navegador.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estrutura
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/app/          páginas (landing, login, dashboard) e rotas de API
+src/components/   componentes de CRM, chat, dashboard e layout
+src/services/     integrações (WhatsApp/Evolution API, IA/OpenRouter)
+src/lib/          clientes Supabase (browser e servidor)
+supabase/         schema do banco e políticas RLS
+```
 
-## Deploy on Vercel
+## Status
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Projeto em desenvolvimento ativo, mantido por
+[Márcio Domiciano](https://github.com/marckmell). Contribuições são
+bem-vindas: abra uma issue ou um pull request.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# MarckZap
+## Licença
+
+[MIT](LICENSE)

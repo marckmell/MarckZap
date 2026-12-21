@@ -6,8 +6,11 @@ import { OCRResponse } from '@/types/ocr';
 export async function POST(req: NextRequest) {
   try {
     // Importação dinâmica do pdf-parse para evitar erros de ESM/CommonJS no build do Next.js
-    const pdfModule = await import('pdf-parse') as any;
-    const pdf = pdfModule.default || pdfModule;
+    type PdfParse = (buffer: Buffer) => Promise<{ text: string }>;
+    const pdfModule = (await import('pdf-parse')) as unknown as {
+      default?: PdfParse;
+    } & PdfParse;
+    const pdf: PdfParse = pdfModule.default ?? pdfModule;
 
     const formData = await req.formData();
     const file = formData.get('file') as File;
