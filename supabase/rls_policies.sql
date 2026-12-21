@@ -15,3 +15,13 @@ CREATE POLICY "Acesso a leads da empresa" ON leads
 -- Política de RLS para mensagens: Acesso apenas para usuários da mesma empresa
 CREATE POLICY "Acesso a mensagens da empresa" ON messages
   FOR ALL USING (company_id IN (SELECT company_id FROM profiles WHERE id = auth.uid()));
+
+-- Cadastro: usuário autenticado pode criar a própria empresa e o próprio perfil
+CREATE POLICY "Usuario cria empresa" ON companies
+  FOR INSERT TO authenticated WITH CHECK (true);
+
+CREATE POLICY "Usuario cria o proprio perfil" ON profiles
+  FOR INSERT TO authenticated WITH CHECK (id = auth.uid());
+
+CREATE POLICY "Usuario ve o proprio perfil" ON profiles
+  FOR SELECT TO authenticated USING (id = auth.uid());

@@ -49,23 +49,20 @@ ordem: `schema.sql`, `schema_update.sql`, `update_leads_schema.sql` e
 
 ### Primeiro acesso
 
-Ainda não há tela de cadastro: o primeiro usuário é criado no painel do
-Supabase.
-
-1. Em **Authentication → Users**, crie o usuário (e-mail e senha).
-2. No **SQL Editor**, crie a empresa e vincule o usuário a ela:
-
-```sql
-insert into companies (name) values ('Minha Empresa') returning id;
-insert into profiles (id, company_id, role)
-values ('<id-do-usuario>', '<id-da-empresa>', 'admin');
-```
-
-3. Entre em `/login` com esse e-mail e senha.
+1. Rode os SQLs de `supabase/` (schema, atualizações e `rls_policies.sql`).
+2. Abra `/cadastro`, crie a conta com o nome da empresa, e-mail e senha.
+   A empresa e o perfil de administrador são criados automaticamente.
+   (Se a confirmação de e-mail estiver ativa no seu Supabase, confirme o
+   e-mail antes de entrar.)
+3. Entre em `/login` e use o painel: dashboard com métricas reais, Kanban
+   de leads, conversas com IA e OCR de comprovantes.
 
 Para o WhatsApp, você precisa de uma instância da
 [Evolution API](https://github.com/EvolutionAPI/evolution-api) rodando
-(self-hosted) e apontar `EVOLUTION_API_URL`/`EVOLUTION_API_KEY` para ela.
+(self-hosted), apontar `EVOLUTION_API_URL`/`EVOLUTION_API_KEY` para ela,
+gravar o nome da instância em `companies.whatsapp_instance` e configurar o
+webhook da instância para `https://seu-dominio/api/whatsapp/webhook`.
+Mensagens recebidas criam o lead automaticamente e aparecem em Conversas.
 
 ### Variáveis de ambiente
 

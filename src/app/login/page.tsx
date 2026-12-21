@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { createClient } from '../../lib/supabase-client';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -24,6 +25,10 @@ export default function LoginPage() {
         <input type="email" placeholder="Email" className="w-full p-2 bg-gray-700 rounded text-white" onChange={(e) => setEmail(e.target.value)} />
         <input type="password" placeholder="Senha" className="w-full p-2 bg-gray-700 rounded text-white" onChange={(e) => setPassword(e.target.value)} />
         <button type="submit" className="w-full py-2 bg-green-600 rounded text-white">Entrar</button>
+        <p className="text-sm text-gray-400 text-center">
+          Ainda não tem conta?{' '}
+          <Link href="/cadastro" className="text-green-400 hover:underline">Criar conta</Link>
+        </p>
       </form>
     </div>
   );
